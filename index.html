@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- saved from url=(0027)file:///C:/js/p1/index.html -->
+<html lang="fa"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>ماشین حساب</title>
+    <style>
+      body{
+        font-family: sans-serif;
+        text-align: center;
+        margin-top: 50px;
+      }
+      input{
+        width: 200px;
+        padding: 10px;
+        margin: 5px;
+        font-size: 18px;
+        text-align: center;
+      }
+      button{
+        padding: 10px 20px;
+        margin: 5px;
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>ماشین حساب</h2>
+    <input type="number" id="num1" placeholder="عدد اول">
+    <input type="number" id="num2" placeholder="عدد دوم">
+    <br>
+    <button onclick="calculate(&#39;+&#39;)">➕جمع</button>
+    <button onclick="calculate(&#39;-&#39;)">➖تفریق</button>
+    <button onclick="calculate(&#39;*&#39;)">✖ضرب</button>
+    <button onclick="calculate(&#39;/&#39;)">➗تقسیم</button>
+    <h3 id="result"> نتیجه : 1</h3>
+
+    <script>
+      function calculate(op){
+        const n1 = parseFloat(document.getElementById("num1").value);
+        const n2 = parseFloat(document.getElementById("num2").value);
+        let res = 0;
+
+        if(isNaN(n1) || isNaN(n2)){
+          document.getElementById("result").innerText = "لطفا عدد را وارد کنید";
+          return;
+        }
+        switch(op){
+          case '+': 
+          res = n1 + n2 ; 
+          break;
+          case '-': 
+          res = n1 - n2 ;
+           break;
+          case'*':
+           res = n1 * n2 ; 
+           break;
+          case'/': res = n2 !== 0 ? n1 / n2:"تقسیم بر صفر مجاز نیست";
+           break;
+        }
+        document.getElementById("result").innerText = ` نتیجه : ${res}`;
+      }
+    </script>
+  
+
+
+
+
+
+
+</body></html>
